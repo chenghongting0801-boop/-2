@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>附件查询 | 不动产登记开发商申请系统</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --header-h: 64px;
+      --sidebar-w: 238px;
+      --primary: #1f63c7;
+      --primary-dark: #174b96;
+      --cyan: #18a8d8;
+      --green: #16a36a;
+      --orange: #f59e0b;
+      --red: #e5484d;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --card-bg: #ffffff;
+      --shadow-sm: 0 8px 24px rgba(31, 99, 199, 0.08);
+      --radius-lg: 12px;
+      --border-light: #eef2f8;
+    }
+
+    body {
+      font-family: system-ui, "Segoe UI", "Microsoft YaHei", "PingFang SC", Roboto, Arial, sans-serif;
+      background: linear-gradient(145deg, #f0f5fe 0%, #f8fafd 100%);
+      color: var(--text);
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+    }
+
+    /* 顶部导航栏 */
+    .topbar {
+      position: fixed;
+      left: 0;
+      top: 0;
+      right: 0;
+      height: var(--header-h);
+      background: linear-gradient(98deg, #174b96 0%, #1f63c7 65%, #188ac0 100%);
+      box-shadow: 0 6px 20px rgba(0, 20, 50, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 28px;
+      z-index: 1100;
+      backdrop-filter: blur(2px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+    }
+
+    .logo-badge {
+      width: 42px;
+      height: 42px;
+      background: rgba(255,255,255,0.18);
+      backdrop-filter: blur(2px);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      border: 1px solid rgba(255,255,255,0.25);
+    }
+
+    .brand-text h1 {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: white;
+      line-height: 1.2;
+    }
+
+    .brand-text span {
+      font-size: 11px;
+      opacity: 0.8;
+      font-weight: 400;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      color: white;
+      font-size: 13px;
+    }
+
+    .action-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.12);
+      padding: 6px 14px;
+      border-radius: 40px;
+      cursor: default;
+      transition: 0.2s;
+    }
+
+    .user-card {
+      background: rgba(255,255,255,0.2);
+      padding: 5px 12px 5px 8px;
+      border-radius: 40px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* 侧边栏 */
+    .sidebar {
+      position: fixed;
+      left: 0;
+      top: var(--header-h);
+      width: var(--sidebar-w);
+      bottom: 0;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-right: 1px solid rgba(210, 225, 245, 0.9);
+      box-shadow: 2px 0 12px rgba(31, 99, 199, 0.05);
+      z-index: 1000;
+      overflow-y: auto;
+      padding: 16px 0;
+    }
+
+    .menu-group-title {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      padding: 12px 20px 6px;
+      color: #8ca3bb;
+    }
+
+    .menu-item, .sub-menu-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 4px 14px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      color: #2c3e50;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: 1px solid transparent;
+    }
+
+    .menu-item:hover, .sub-menu-item:hover, .menu-item.active {
+      background: #e9f2fd;
+      border-color: #cddff5;
+      color: var(--primary);
+      font-weight: 500;
+    }
+
+    .menu-icon, .sub-icon {
+      width: 28px;
+      height: 28px;
+      background: #f0f5fe;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sub-menu-item {
+      margin-left: 36px;
+      padding: 8px 12px;
+    }
+
+    .menu-divider {
+      margin: 12px 20px;
+      height: 1px;
+      background: #e4ecf5;
+    }
+
+    /* 主内容区 */
+    .main {
+      position: fixed;
+      left: var(--sidebar-w);
+      right: 0;
+      top: var(--header-h);
+      bottom: 0;
+      overflow-y: auto;
+      padding: 24px 28px 32px;
+    }
+
+    .content-container {
+      max-width: 1380px;
+      margin: 0 auto;
+    }
+
+    /* 页面标题区 */
+    .page-header {
+      margin-bottom: 24px;
+    }
+
+    .page-header h2 {
+      font-size: 24px;
+      font-weight: 700;
+      color: #1a3a60;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .page-header h2::before {
+      content: "";
+      width: 5px;
+      height: 26px;
+      background: var(--primary);
+      border-radius: 4px;
+    }
+
+    .page-header p {
+      color: #6c7f9c;
+      font-size: 14px;
+      margin-top: 8px;
+      margin-left: 15px;
+    }
+
+    /* 查询卡片 - 三个输入框在一行 */
+    .search-card {
+      background: var(--card-bg);
+      border-radius: 24px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.02), 0 0 0 1px #eef2f9;
+      padding: 32px 36px;
+      margin-bottom: 28px;
+    }
+
+    .search-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr auto;
+      gap: 24px;
+      align-items: flex-end;
+    }
+
+    .form-group {
+      min-width: 0;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 15px;
+      font-weight: 600;
+      color: #2c3e50;
+      margin-bottom: 10px;
+    }
+
+    .form-group label .required {
+      color: var(--red);
+      margin-left: 4px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 14px 18px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      font-size: 16px;
+      transition: all 0.2s;
+      background: #fafcff;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(31, 99, 199, 0.12);
+    }
+
+    .form-group input::placeholder {
+      color: #b9c3d4;
+      font-size: 14px;
+    }
+
+    .search-btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 14px 36px;
+      border-radius: 14px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 140px;
+      justify-content: center;
+      height: 54px;
+    }
+
+    .search-btn:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    /* 结果卡片 */
+    .result-card {
+      background: var(--card-bg);
+      border-radius: 24px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.02), 0 0 0 1px #eef2f9;
+      overflow: hidden;
+    }
+
+    .result-header {
+      padding: 20px 28px;
+      border-bottom: 1px solid #f0f4fa;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .result-header h3 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #1a3a60;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .result-count {
+      font-size: 14px;
+      color: #6c7f9c;
+    }
+
+    /* 表格样式 */
+    .table-wrapper {
+      overflow-x: auto;
+      padding: 0 0 16px 0;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      min-width: 1000px;
+    }
+
+    .data-table th {
+      text-align: left;
+      padding: 16px 18px;
+      background: #f8fafc;
+      color: #475569;
+      font-weight: 600;
+      border-bottom: 1px solid #eef2f8;
+      font-size: 14px;
+    }
+
+    .data-table td {
+      padding: 16px 18px;
+      border-bottom: 1px solid #f0f4fa;
+      color: #334155;
+      font-size: 14px;
+    }
+
+    .data-table tr:hover {
+      background: #fafdff;
+    }
+
+    /* 非许可项目特殊行样式 - 黄色警告背景 */
+    .forbidden-row {
+      background: #fff8e1 !important;
+    }
+    .forbidden-row td {
+      background: #fff8e1 !important;
+    }
+    .forbidden-row:hover td {
+      background: #fff3c4 !important;
+    }
+
+    .btn-apply {
+      background: var(--green);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 30px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      min-width: 130px;
+    }
+
+    .btn-apply:hover {
+      background: #0f8a5a;
+      transform: translateY(-1px);
+    }
+
+    /* 已申请标签 - 绿色可点击 */
+    .status-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: 500;
+      min-width: 130px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .status-badge.forbidden {
+      background: #fff3e0;
+      color: #e67e22;
+      border: 1px solid #ffe0b2;
+      cursor: default;
+    }
+
+    .status-badge.applied {
+      background: #e6f7ec;
+      color: var(--green);
+      cursor: pointer;
+    }
+
+    .status-badge.applied:hover {
+      background: #c8e6c9;
+      transform: translateY(-1px);
+    }
+
+    .empty-row td {
+      text-align: center;
+      padding: 60px 16px;
+      color: #94a3b8;
+      font-size: 15px;
+    }
+
+    /* 弹窗样式 */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-overlay.show {
+      display: flex;
+    }
+
+    .modal {
+      background: #fff;
+      border-radius: 20px;
+      width: 600px;
+      max-width: 90vw;
+      max-height: 85vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 35px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-header {
+      padding: 18px 24px;
+      background: #f5f7fa;
+      border-bottom: 1px solid #eef2f8;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-header h3 {
+      font-size: 18px;
+      font-weight: 600;
+      color: #1a3a60;
+    }
+
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border: none;
+      background: none;
+      font-size: 20px;
+      cursor: pointer;
+      color: #999;
+      border-radius: 8px;
+    }
+
+    .modal-close:hover {
+      background: #eef2f8;
+    }
+
+    .modal-body {
+      padding: 24px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px 24px;
+    }
+
+    .detail-item {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .detail-item.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .detail-label {
+      font-size: 12px;
+      color: #8ca3bb;
+    }
+
+    .detail-value {
+      font-size: 14px;
+      color: #2c3e50;
+      font-weight: 500;
+    }
+
+    .download-btn {
+      background: linear-gradient(135deg, #27ae60, #1e8449);
+      color: white;
+      border: none;
+      padding: 10px 24px;
+      border-radius: 30px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 20px;
+      transition: all 0.2s;
+    }
+
+    .download-btn:hover {
+      background: linear-gradient(135deg, #2ecc71, #27ae60);
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 1180px) {
+      :root { --sidebar-w: 0px; }
+      .sidebar { display: none; }
+      .main { left: 0; }
+    }
+
+    @media (max-width: 1000px) {
+      .search-form {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      .search-btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .topbar {
+        flex-direction: column;
+        height: auto;
+        padding: 12px 16px;
+        gap: 8px;
+      }
+      .brand { width: 100%; }
+      .brand-text h1 { font-size: 18px; }
+      .top-actions {
+        width: 100%;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .main {
+        top: 108px;
+        padding: 16px;
+      }
+      .page-header h2 { font-size: 22px; }
+      .search-card {
+        padding: 20px;
+      }
+      .detail-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand" onclick="goToPage('Untitled-1xiug.html')">
+      <div class="logo-badge">🏛️</div>
+      <div class="brand-text">
+        <h1>不动产登记开发商申请系统</h1>
+        <span>Developer Online Application Service Platform</span>
+      </div>
+    </div>
+    <div class="top-actions">
+      <div class="action-item" id="headerTime">--</div>
+      <div class="action-item">🔔 消息提醒</div>
+      <div class="user-card">
+        <span>👤</span>
+        <span>开发商内勤</span>
+      </div>
+    </div>
+  </header>
+
+  <aside class="sidebar">
+    <div class="menu-group">
+      <div class="menu-group-title">业务办理</div>
+      <div class="menu-item" onclick="goToPage('Untitled-1xiug.html')">
+        <span class="menu-icon">🏠</span><span>系统首页</span>
+      </div>
+      <div class="menu-item" id="contractParent">
+        <span class="menu-icon">📎</span><span>附件合同</span>
+        <span class="arrow" style="margin-left: auto; font-size: 12px; transition: transform 0.2s;">▶</span>
+      </div>
+      <div class="sub-menu" id="contractSubMenu" style="display: block;">
+        <div class="sub-menu-item active" onclick="goToPage('签署查询.html')">
+          <span class="sub-icon">🔍</span><span>附件查询</span>
+        </div>
+        <div class="sub-menu-item" onclick="goToPage('附件签署.html')">
+          <span class="sub-icon">✍</span><span>附件签署</span>
+        </div>
+      </div>
+      <div class="menu-item" onclick="alert('商品房预告登记功能开发中')">
+        <span class="menu-icon">📋</span><span>商品房预告登记</span>
+      </div>
+      <div class="menu-item" onclick="alert('商品房转移登记功能开发中')">
+        <span class="menu-icon">🔄</span><span>商品房转移登记</span>
+      </div>
+    </div>
+    <div class="menu-divider"></div>
+    <div class="menu-group">
+      <div class="menu-group-title">查询统计</div>
+      <div class="menu-item" onclick="alert('业务查询功能开发中')">
+        <span class="menu-icon">🗂</span><span>业务查询</span>
+      </div>
+      <div class="menu-item" onclick="alert('统计分析功能开发中')">
+        <span class="menu-icon">📊</span><span>统计分析</span>
+      </div>
+    </div>
+    <div class="menu-divider"></div>
+    <div class="menu-group">
+      <div class="menu-group-title">系统管理</div>
+      <div class="menu-item" onclick="alert('系统设置功能开发中')">
+        <span class="menu-icon">⚙️</span><span>系统设置</span>
+      </div>
+      <div class="menu-item" onclick="alert('帮助中心功能开发中')">
+        <span class="menu-icon">❔</span><span>帮助中心</span>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="content-container">
+      <div class="page-header">
+        <h2>附件查询</h2>
+        <p>通过商品房合同号查询合同信息，并发起附件签署业务</p>
+      </div>
+
+      <div class="search-card">
+        <div class="search-form">
+          <div class="form-group">
+            <label>许可证号 <span style="color:#8ca3bb; font-weight:normal;">（可空）</span></label>
+            <input type="text" id="licenseNo" name="licenseNo" placeholder="请输入许可证主号" autocomplete="on">
+          </div>
+          <div class="form-group">
+            <label>商品房合同号 <span class="required">*必填</span></label>
+            <input type="text" id="contractNo" name="contractNo" placeholder="请输入商品房合同号（精确查询）" autocomplete="on">
+          </div>
+          <div class="form-group">
+            <label>买受人 <span style="color:#8ca3bb; font-weight:normal;">（可空，模糊查询）</span></label>
+            <input type="text" id="buyerName" name="buyerName" placeholder="请输入买受人姓名" autocomplete="on">
+          </div>
+          <div>
+            <button class="search-btn" id="searchBtn">🔍 查询合同</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="result-card">
+        <div class="result-header">
+          <h3>📋 合同信息列表</h3>
+          <span class="result-count" id="resultCount">共 0 条记录</span>
+        </div>
+        <div class="table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>项目名称</th>
+                <th>商品房合同号</th>
+                <th>签约时间</th>
+                <th>买受人</th>
+                <th>许可证主号</th>
+                <th>区域</th>
+                <th>房屋地址</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody">
+              <tr class="empty-row"><td colspan="8">请输入商品房合同号后点击查询</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- 详情弹窗 -->
+  <div class="modal-overlay" id="detailModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modalTitle">合同详情</h3>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    function goToPage(pageName) {
+      window.location.href = pageName;
+    }
+
+    const allowedProjects = [
+      { area: "河西区", projectName: "锦绣华庭" },
+      { area: "河西区", projectName: "翡翠城" },
+      { area: "南开区", projectName: "云顶花园" },
+      { area: "和平区", projectName: "和平里" }
+    ];
+
+    const FORBIDDEN_CONTRACT_NOS = ["HT0001001", "ABC0001XYZ", "HT9999001"];
+
+    function isForbiddenContract(contractNo) {
+      return FORBIDDEN_CONTRACT_NOS.includes(contractNo) || (contractNo && contractNo.includes('0001'));
+    }
+
+    let contractsDB = [
+      { id: 1, projectName: "锦绣华庭", contractNo: "HT2026003", signDate: "2026-05-20", buyer: "张明", licenseNo: "2025-0012", area: "河西区", address: "河西区友谊路88号锦绣华庭3-101", hasAttachmentApply: false },
+      { id: 2, projectName: "翡翠城", contractNo: "HT2026005", signDate: "2026-05-18", buyer: "李芳", licenseNo: "2025-0015", area: "河西区", address: "河西区太湖路12号翡翠城5-202", hasAttachmentApply: false },
+      { id: 3, projectName: "云顶花园", contractNo: "HT2026007", signDate: "2026-05-15", buyer: "王强", licenseNo: "2025-0021", area: "南开区", address: "南开区红旗南路88号云顶花园2-1503", hasAttachmentApply: false },
+      { id: 4, projectName: "滨海湾花园", contractNo: "HT2026009", signDate: "2026-05-22", buyer: "陈丽", licenseNo: "2025-0032", area: "滨海新区", address: "滨海新区开发区三大街滨海湾花园6-802", hasAttachmentApply: false },
+      { id: 5, projectName: "和平里", contractNo: "HT2026012", signDate: "2026-05-21", buyer: "赵磊", licenseNo: "2025-0008", area: "和平区", address: "和平区南京路78号和平里8-201", hasAttachmentApply: true },
+      { id: 6, projectName: "阳光小镇", contractNo: "HT2026015", signDate: "2026-05-19", buyer: "孙梅", licenseNo: "2025-0045", area: "东丽区", address: "东丽区津塘公路阳光小镇12-304", hasAttachmentApply: false }
+    ];
+
+    let currentContract = null;
+
+    function isProjectAllowed(area, projectName) {
+      return allowedProjects.some(p => p.area === area && p.projectName === projectName);
+    }
+
+    function openContractDetail(contract) {
+      currentContract = contract;
+      const modal = document.getElementById('detailModal');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalBody = document.getElementById('modalBody');
+      
+      modalTitle.innerText = '合同详情（已签署）';
+      modalBody.innerHTML = `
+        <div class="detail-grid">
+          <div class="detail-item"><div class="detail-label">项目名称</div><div class="detail-value">${escapeHtml(contract.projectName)}</div></div>
+          <div class="detail-item"><div class="detail-label">商品房合同号</div><div class="detail-value">${escapeHtml(contract.contractNo)}</div></div>
+          <div class="detail-item"><div class="detail-label">签约时间</div><div class="detail-value">${escapeHtml(contract.signDate)}</div></div>
+          <div class="detail-item"><div class="detail-label">买受人</div><div class="detail-value">${escapeHtml(contract.buyer)}</div></div>
+          <div class="detail-item"><div class="detail-label">许可证主号</div><div class="detail-value">${escapeHtml(contract.licenseNo)}</div></div>
+          <div class="detail-item"><div class="detail-label">区域</div><div class="detail-value">${escapeHtml(contract.area)}</div></div>
+          <div class="detail-item full-width"><div class="detail-label">房屋地址</div><div class="detail-value">${escapeHtml(contract.address)}</div></div>
+          <div class="detail-item full-width"><div class="detail-label">合同状态</div><div class="detail-value"><span style="color:#27ae60; font-weight:500;">✓ 已申请附件签署（含电子签章）</span></div></div>
+        </div>
+        <div style="text-align: center;">
+          <button class="download-btn" onclick="downloadContract()">📎 下载完整版合同（含签字盖章）</button>
+        </div>
+      `;
+      modal.classList.add('show');
+    }
+
+    function downloadContract() {
+      if (!currentContract) return;
+      const contractContent = `
+商品房买卖合同（完整版·已签章）
+========================================
+合同编号：${currentContract.contractNo}
+项目名称：${currentContract.projectName}
+买受人：${currentContract.buyer}
+签约日期：${currentContract.signDate}
+房屋地址：${currentContract.address}
+----------------------------------------
+【电子签章】 开发商：不动产登记中心（已盖章）
+【电子签章】 买受人：${currentContract.buyer}（已签字）
+----------------------------------------
+本合同已通过区块链存证，具有完整法律效力。
+下载时间：${new Date().toLocaleString()}
+      `;
+      const blob = new Blob([contractContent], { type: 'text/plain' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${currentContract.contractNo}_商品房买卖合同_已签章.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function closeModal() {
+      document.getElementById('detailModal').classList.remove('show');
+      currentContract = null;
+    }
+
+    function renderForbiddenResult(contractNo) {
+      const tbody = document.getElementById('tableBody');
+      const countSpan = document.getElementById('resultCount');
+      countSpan.innerText = `⚠️ 非许可项目`;
+      tbody.innerHTML = `
+        <tr class="forbidden-row">
+          <td colspan="8" style="text-align: center; padding: 50px 20px;">
+            <div style="font-size: 56px; margin-bottom: 16px;">⚠️</div>
+            <div style="font-size: 18px; font-weight: 600; color: #e67e22; margin-bottom: 12px;">非许可项目不可查询</div>
+            <div style="font-size: 14px; color: #e67e22; margin-bottom: 8px;">合同号 “${escapeHtml(contractNo)}” 未获得相关许可，无法查看合同详情。</div>
+            <div style="font-size: 12px; color: #b9770e; margin-top: 16px;">请联系相关部门核实项目许可状态</div>
+          </td>
+        </tr>
+      `;
+    }
+
+    function renderNotFoundResult(contractNo) {
+      const tbody = document.getElementById('tableBody');
+      const countSpan = document.getElementById('resultCount');
+      countSpan.innerText = `共 0 条记录`;
+      tbody.innerHTML = `
+        <tr class="empty-row">
+          <td colspan="8" style="text-align: center; padding: 50px 20px;">
+            <div style="font-size: 48px; margin-bottom: 16px;">📄</div>
+            <div style="font-size: 16px; color: #94a3b8; margin-bottom: 8px;">未找到合同信息</div>
+            <div style="font-size: 14px; color: #b9c3d4;">未找到合同号为 "${escapeHtml(contractNo)}" 的合同信息，请检查合同号是否正确</div>
+          </td>
+        </tr>
+      `;
+    }
+
+    function renderTable(contracts) {
+      const tbody = document.getElementById('tableBody');
+      const countSpan = document.getElementById('resultCount');
+      countSpan.innerText = `共 ${contracts.length} 条记录`;
+
+      if(contracts.length === 0) {
+        tbody.innerHTML = '<tr class="empty-row"><td colspan="8">未查询到符合条件的合同信息，请检查合同号是否正确</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = contracts.map(contract => {
+        const isAllowed = isProjectAllowed(contract.area, contract.projectName);
+        let operationHtml = '';
+
+        if(!isAllowed) {
+          operationHtml = '<span class="status-badge forbidden">⛔ 非许可项目不可申请</span>';
+        } else if(isAllowed && !contract.hasAttachmentApply) {
+          const params = new URLSearchParams({
+            contractNo: contract.contractNo,
+            projectName: contract.projectName,
+            area: contract.area,
+            address: contract.address,
+            buyer: contract.buyer,
+            signDate: contract.signDate,
+            licenseNo: contract.licenseNo
+          }).toString();
+          operationHtml = `<button class="btn-apply" data-params="${params}">📝 申请附件签署</button>`;
+        } else if(isAllowed && contract.hasAttachmentApply) {
+          operationHtml = `<span class="status-badge applied" data-contract-id="${contract.id}">✓ 已申请附件签署</span>`;
+        }
+
+        return `
+          <tr>
+            <td>${escapeHtml(contract.projectName)}</td>
+            <td>${escapeHtml(contract.contractNo)}</td>
+            <td>${escapeHtml(contract.signDate)}</td>
+            <td>${escapeHtml(contract.buyer)}</td>
+            <td>${escapeHtml(contract.licenseNo)}</td>
+            <td>${escapeHtml(contract.area)}</td>
+            <td>${escapeHtml(contract.address)}</td>
+            <td>${operationHtml}</td>
+          </tr>
+        `;
+      }).join('');
+
+      // 绑定申请按钮事件
+      document.querySelectorAll('.btn-apply').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const params = btn.dataset.params;
+          window.location.href = `附件签署.html?${params}`;
+        });
+      });
+
+      // 绑定已申请标签点击事件
+      document.querySelectorAll('.status-badge.applied').forEach(badge => {
+        badge.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const contractId = parseInt(badge.dataset.contractId);
+          const contract = contractsDB.find(c => c.id === contractId);
+          if (contract) {
+            openContractDetail(contract);
+          }
+        });
+      });
+    }
+
+    function performSearch() {
+      const licenseNo = document.getElementById('licenseNo').value.trim();
+      const contractNo = document.getElementById('contractNo').value.trim();
+      const buyerName = document.getElementById('buyerName').value.trim();
+
+      if(!contractNo) {
+        renderTable([]);
+        return;
+      }
+
+      if(isForbiddenContract(contractNo)) {
+        renderForbiddenResult(contractNo);
+        return;
+      }
+
+      let filtered = contractsDB.filter(c => c.contractNo === contractNo);
+      if(licenseNo) filtered = filtered.filter(c => c.licenseNo === licenseNo);
+      if(buyerName) filtered = filtered.filter(c => c.buyer.includes(buyerName));
+
+      if(filtered.length === 0) {
+        renderNotFoundResult(contractNo);
+      } else {
+        renderTable(filtered);
+      }
+    }
+
+    function doReset() {
+      document.getElementById('licenseNo').value = '';
+      document.getElementById('contractNo').value = '';
+      document.getElementById('buyerName').value = '';
+      renderTable([]);
+    }
+
+    const contractParent = document.getElementById('contractParent');
+    const contractSubMenu = document.getElementById('contractSubMenu');
+    const arrow = contractParent?.querySelector('.arrow');
+    
+    if (contractParent) {
+      contractParent.addEventListener('click', function(e) {
+        e.stopPropagation();
+        if (contractSubMenu.style.display === 'none') {
+          contractSubMenu.style.display = 'block';
+          arrow.style.transform = 'rotate(90deg)';
+        } else {
+          contractSubMenu.style.display = 'none';
+          arrow.style.transform = 'rotate(0deg)';
+        }
+      });
+    }
+
+    function init() {
+      document.getElementById('searchBtn').addEventListener('click', performSearch);
+      
+      const inputs = ['licenseNo', 'contractNo', 'buyerName'];
+      inputs.forEach(id => {
+        document.getElementById(id).addEventListener('keypress', (e) => {
+          if(e.key === 'Enter') performSearch();
+        });
+      });
+
+      updateDateTime();
+      setInterval(updateDateTime, 1000);
+    }
+
+    function updateDateTime() {
+      const now = new Date();
+      const year = now.getFullYear();
+      const month = String(now.getMonth() + 1).padStart(2, '0');
+      const day = String(now.getDate()).padStart(2, '0');
+      const weekdays = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
+      const weekday = weekdays[now.getDay()];
+      const hours = String(now.getHours()).padStart(2, '0');
+      const minutes = String(now.getMinutes()).padStart(2, '0');
+      const seconds = String(now.getSeconds()).padStart(2, '0');
+      document.getElementById('headerTime').textContent = `${year}-${month}-${day} ${weekday} ${hours}:${minutes}:${seconds}`;
+    }
+
+    function escapeHtml(str) {
+      if(!str) return '';
+      return String(str).replace(/[&<>]/g, function(m) {
+        if(m === '&') return '&amp;';
+        if(m === '<') return '&lt;';
+        if(m === '>') return '&gt;';
+        return m;
+      });
+    }
+
+    window.goToPage = goToPage;
+    window.doReset = doReset;
+    window.closeModal = closeModal;
+    window.downloadContract = downloadContract;
+
+    init();
+  </script>
+</body>
+</html>

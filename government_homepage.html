@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>不动产登记开发商申请系统-首页</title>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+  <style>
+    :root {
+      --primary: #1f63c7;
+      --primary-dark: #174b96;
+      --primary-light: #eaf3ff;
+      --cyan: #18a8d8;
+      --green: #16a36a;
+      --orange: #f59e0b;
+      --red: #e5484d;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --line: #dce7f5;
+      --card: #ffffff;
+      --shadow: 0 10px 28px rgba(31, 99, 199, .10);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 10% 8%, rgba(31, 99, 199, .12), transparent 28%),
+        radial-gradient(circle at 88% 18%, rgba(24, 168, 216, .14), transparent 28%),
+        linear-gradient(180deg, #eef6ff 0%, #f7f9fc 44%, #eef3f9 100%);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(31,99,199,.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(31,99,199,.045) 1px, transparent 1px);
+      background-size: 36px 36px;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,.75), transparent 72%);
+    }
+
+    .layout {
+      width: min(1480px, 100%);
+      margin: 0 auto;
+      padding: 18px 24px 32px;
+    }
+
+    .topbar {
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 12px 20px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #174b96 0%, #1f63c7 58%, #188ac0 100%);
+      box-shadow: 0 12px 32px rgba(23, 75, 150, .22);
+      color: #fff;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: rgba(255,255,255,.18);
+      border: 1px solid rgba(255,255,255,.24);
+      font-size: 20px;
+    }
+
+    .brand h1 {
+      font-size: 20px;
+      letter-spacing: 1px;
+      font-weight: 700;
+    }
+
+    .brand span {
+      display: block;
+      margin-top: 3px;
+      font-size: 12px;
+      opacity: .78;
+      font-weight: 400;
+      letter-spacing: 0;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 13px;
+    }
+
+    .top-link {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      opacity: .92;
+      white-space: nowrap;
+    }
+
+    .user-box {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.14);
+      border: 1px solid rgba(255,255,255,.18);
+    }
+
+    .user-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(255,255,255,.22);
+    }
+
+    .main-nav {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border: 1px solid rgba(220,231,245,.95);
+      border-radius: 14px;
+      background: rgba(255,255,255,.86);
+      backdrop-filter: blur(14px);
+      box-shadow: var(--shadow);
+      overflow-x: auto;
+    }
+
+    .main-nav button {
+      border: 0;
+      background: transparent;
+      color: #334155;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: .2s ease;
+      font-family: inherit;
+    }
+
+    .main-nav button.active,
+    .main-nav button:hover {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .hero {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(360px, .65fr);
+      gap: 18px;
+    }
+
+    .welcome-card {
+      position: relative;
+      overflow: hidden;
+      min-height: 238px;
+      padding: 26px 30px;
+      border-radius: 18px;
+      background:
+        linear-gradient(115deg, rgba(255,255,255,.96) 0%, rgba(239,247,255,.94) 52%, rgba(221,239,255,.96) 100%);
+      border: 1px solid rgba(220,231,245,.98);
+      box-shadow: var(--shadow);
+    }
+
+    .welcome-card::before {
+      content: "";
+      position: absolute;
+      right: -80px;
+      top: -90px;
+      width: 360px;
+      height: 360px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(24,168,216,.27), rgba(31,99,199,.06) 56%, transparent 72%);
+    }
+
+    .welcome-content {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: #edf6ff;
+      color: var(--primary);
+      border: 1px solid #d8eaff;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .welcome-card h2 {
+      font-size: clamp(28px, 3.5vw, 42px);
+      line-height: 1.22;
+      margin-bottom: 14px;
+      letter-spacing: .5px;
+    }
+
+    .welcome-card h2 b { color: var(--primary); }
+
+    .welcome-card p {
+      color: var(--muted);
+      line-height: 1.85;
+      font-size: 15px;
+      max-width: 680px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 10px;
+      padding: 11px 18px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: .2s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    .btn.primary {
+      color: #fff;
+      background: linear-gradient(135deg, var(--primary), var(--cyan));
+      box-shadow: 0 10px 22px rgba(31,99,199,.22);
+    }
+
+    .btn.ghost {
+      color: var(--primary);
+      background: #fff;
+      border: 1px solid #cfe1f5;
+    }
+
+    .personal-panel {
+      border-radius: 18px;
+      background: rgba(255,255,255,.92);
+      border: 1px solid rgba(220,231,245,.98);
+      box-shadow: var(--shadow);
+      padding: 22px;
+    }
+
+    .panel-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .panel-title h3 {
+      font-size: 17px;
+      color: #183a66;
+    }
+
+    .panel-title span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .quick-row {
+      display: grid;
+      gap: 11px;
+    }
+
+    .quick-item {
+      display: grid;
+      grid-template-columns: 38px 1fr auto;
+      gap: 12px;
+      align-items: center;
+      padding: 13px;
+      border-radius: 13px;
+      background: #f7fbff;
+      border: 1px solid #e8f0fa;
+      cursor: pointer;
+      transition: .2s ease;
+    }
+
+    .quick-item:hover {
+      background: #eef6ff;
+      border-color: #cfe1f5;
+    }
+
+    .quick-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 18px;
+    }
+
+    .quick-item p {
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .quick-item span {
+      color: var(--muted);
+      font-size: 12px;
+      display: block;
+      margin-top: 3px;
+    }
+
+    .quick-count {
+      min-width: 36px;
+      height: 28px;
+      padding: 0 8px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      background: #fff4e5;
+      color: var(--orange);
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    .grid { display: grid; gap: 18px; }
+
+    .stats {
+      margin-top: 18px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(220,231,245,.98);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .stat-card {
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card::after {
+      content: "";
+      position: absolute;
+      right: -28px;
+      bottom: -34px;
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      background: rgba(31,99,199,.07);
+    }
+
+    .stat-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .stat-head span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .stat-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .stat-card strong {
+      display: block;
+      font-size: 32px;
+      color: #14335c;
+      position: relative;
+      z-index: 1;
+    }
+
+    .stat-card em {
+      display: block;
+      margin-top: 8px;
+      color: var(--green);
+      font-size: 13px;
+      font-style: normal;
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-grid {
+      margin-top: 18px;
+      grid-template-columns: minmax(0, 1.3fr) minmax(360px, .7fr);
+      align-items: start;
+    }
+
+    .section { padding: 20px; }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .section-title h3 {
+      font-size: 18px;
+      color: #183a66;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title h3::before {
+      content: "";
+      width: 4px;
+      height: 17px;
+      border-radius: 99px;
+      background: var(--primary);
+    }
+
+    .section-title span,
+    .more {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .business-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+    .business-card {
+      min-height: 168px;
+      padding: 20px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #fff, #f9fcff);
+      border: 1px solid #e5eef8;
+      cursor: pointer;
+      transition: .2s ease;
+    }
+
+    .business-card:hover {
+      transform: translateY(-2px);
+      border-color: #c8ddf6;
+      box-shadow: 0 12px 26px rgba(31,99,199,.12);
+    }
+
+    .business-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 14px;
+      color: #fff;
+      font-size: 22px;
+      background: linear-gradient(135deg, var(--primary), var(--cyan));
+    }
+
+    .business-card h4 {
+      font-size: 17px;
+      margin-bottom: 9px;
+    }
+
+    .business-card p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    .business-card a {
+      display: inline-block;
+      margin-top: 14px;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 13px;
+      text-decoration: none;
+    }
+
+    .todo-list,
+    .notice-list { display: grid; gap: 10px; }
+
+    .todo-item {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 12px;
+      align-items: center;
+      padding: 13px;
+      border-radius: 12px;
+      background: #f8fbff;
+      border: 1px solid #e8f0fa;
+      cursor: pointer;
+    }
+
+    .todo-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 0 6px rgba(31,99,199,.08);
+    }
+
+    .todo-dot.urgent {
+      background: var(--red);
+      box-shadow: 0 0 0 6px rgba(229,72,77,.1);
+    }
+
+    .todo-dot.warn {
+      background: var(--orange);
+      box-shadow: 0 0 0 6px rgba(245,158,11,.12);
+    }
+
+    .todo-item p {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .todo-item span {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .tag {
+      padding: 5px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--primary-light);
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .tag.warn {
+      background: #fff4e5;
+      color: var(--orange);
+    }
+
+    .tag.red {
+      background: #fff0f0;
+      color: var(--red);
+    }
+
+    .chart-grid {
+      margin-top: 18px;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .chart-card {
+      overflow: hidden;
+      min-height: 330px;
+    }
+
+    .chart-header {
+      height: 54px;
+      padding: 0 20px;
+      border-bottom: 1px solid #edf2f8;
+      background: #f8fbff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .chart-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #183a66;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .chart-title::before {
+      content: "";
+      width: 4px;
+      height: 17px;
+      border-radius: 99px;
+      background: var(--primary);
+    }
+
+    .time-tabs {
+      display: flex;
+      gap: 5px;
+      padding: 4px;
+      border-radius: 999px;
+      background: #eef4fb;
+    }
+
+    .time-tab {
+      border: 0;
+      background: transparent;
+      color: #64748b;
+      border-radius: 999px;
+      padding: 5px 13px;
+      cursor: pointer;
+      font-weight: 700;
+      font-family: inherit;
+    }
+
+    .time-tab.active {
+      color: #fff;
+      background: var(--primary);
+    }
+
+    .chart-container {
+      width: 100%;
+      height: 270px;
+      padding: 8px 12px 14px;
+    }
+
+    .bottom-grid {
+      margin-top: 18px;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .notice-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 0;
+      border-bottom: 1px solid #edf2f8;
+    }
+
+    .notice-item:last-child { border-bottom: 0; }
+
+    .notice-item p {
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .notice-item span {
+      display: block;
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .new {
+      color: #fff;
+      background: var(--red);
+      border-radius: 4px;
+      font-size: 10px;
+      padding: 2px 5px;
+      margin-right: 6px;
+    }
+
+    .footer {
+      text-align: center;
+      color: #9ca3af;
+      font-size: 12px;
+      padding: 24px 0 4px;
+    }
+
+    @media (max-width: 1180px) {
+      .hero,
+      .section-grid,
+      .chart-grid,
+      .bottom-grid { grid-template-columns: 1fr; }
+
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 760px) {
+      .layout { padding: 12px; }
+
+      .topbar {
+        height: auto;
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 16px;
+      }
+
+      .brand h1 { font-size: 18px; }
+
+      .top-actions {
+        width: 100%;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .welcome-card { padding: 24px; }
+
+      .stats,
+      .business-grid { grid-template-columns: 1fr; }
+
+      .todo-item { grid-template-columns: auto 1fr; }
+
+      .tag {
+        grid-column: 2;
+        width: fit-content;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">🏛️</div>
+        <div>
+          <h1>不动产登记开发商申请系统<span>Developer Online Application Service Platform</span></h1>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <div class="top-link" id="headerTime">--</div>
+        <div class="top-link">🔔 消息提醒</div>
+        <div class="user-box">
+          <div class="user-avatar">企</div>
+          <span>开发商内勤</span>
+        </div>
+      </div>
+    </header>
+
+    <nav class="main-nav">
+      <button class="active">首页</button>
+      <button>附件合同</button>
+      <button>商品房预告登记</button>
+      <button>商品房转移登记</button>
+      <button>业务查询</button>
+      <button>统计分析</button>
+      <button>系统设置</button>
+    </nav>
+
+    <section class="hero">
+      <div class="welcome-card">
+        <div class="welcome-content">
+          <div class="eyebrow">● 天津市不动产登记网上服务大厅</div>
+          <h2>开发商业务申请<br><b>一站式政务服务平台</b></h2>
+          <p>面向房地产开发企业，提供合同附件签署、商品房预告登记、商品房转移登记、业务查询、材料补正、结果下载等线上办理服务，实现申请、受理、审核、反馈全过程闭环管理。</p>
+          <div class="hero-actions">
+            <button class="btn primary">进入办件中心</button>
+            <button class="btn ghost">查看办事指南</button>
+            <button class="btn ghost">下载常用表单</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="personal-panel">
+        <div class="panel-title">
+          <h3>我的工作台</h3>
+          <span>今日更新</span>
+        </div>
+        <div class="quick-row">
+          <div class="quick-item">
+            <div class="quick-icon">📝</div>
+            <div><p>待提交申请</p><span>草稿及待完善材料</span></div>
+            <div class="quick-count">12</div>
+          </div>
+          <div class="quick-item">
+            <div class="quick-icon">⚠</div>
+            <div><p>待补正事项</p><span>登记机构退回补正</span></div>
+            <div class="quick-count">7</div>
+          </div>
+          <div class="quick-item">
+            <div class="quick-icon">✍</div>
+            <div><p>待签署合同</p><span>买受人签字/签章</span></div>
+            <div class="quick-count">21</div>
+          </div>
+          <div class="quick-item">
+            <div class="quick-icon">📥</div>
+            <div><p>可下载结果</p><span>办结通知及完整合同</span></div>
+            <div class="quick-count">36</div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="grid stats">
+      <div class="card stat-card">
+        <div class="stat-head"><span>今日申请量</span><div class="stat-icon">📄</div></div>
+        <strong>128</strong>
+        <em>较昨日 +12.6%</em>
+      </div>
+      <div class="card stat-card">
+        <div class="stat-head"><span>今日办结量</span><div class="stat-icon">✓</div></div>
+        <strong>96</strong>
+        <em>实时同步登记结果</em>
+      </div>
+      <div class="card stat-card">
+        <div class="stat-head"><span>待处理事项</span><div class="stat-icon">⚠</div></div>
+        <strong>40</strong>
+        <em style="color: var(--orange);">含补正、签署、提交</em>
+      </div>
+      <div class="card stat-card">
+        <div class="stat-head"><span>本月办结率</span><div class="stat-icon">📊</div></div>
+        <strong>96.8%</strong>
+        <em>本月已完成 2,436 件</em>
+      </div>
+    </section>
+
+    <section class="grid section-grid">
+      <div class="card section">
+        <div class="section-title">
+          <div>
+            <h3>业务快捷入口</h3>
+            <span>高频事项集中办理，减少跨系统切换</span>
+          </div>
+          <a class="more">全部事项 ›</a>
+        </div>
+
+        <div class="grid business-grid">
+          <div class="business-card">
+            <div class="business-icon">🖋</div>
+            <h4>合同附件签署</h4>
+            <p>查询商品房合同，维护PDF附件，完成买受人签字及电子签章合同生成。</p>
+            <a href="#">进入办理 →</a>
+          </div>
+          <div class="business-card">
+            <div class="business-icon">🏢</div>
+            <h4>商品房预告登记</h4>
+            <p>发起商品房预告登记申请，提交合同、买受人及房屋相关材料。</p>
+            <a href="#">发起申请 →</a>
+          </div>
+          <div class="business-card">
+            <div class="business-icon">🔁</div>
+            <h4>商品房转移登记</h4>
+            <p>联动合同、税费、权属材料，支撑商品房转移登记在线申报。</p>
+            <a href="#">在线申报 →</a>
+          </div>
+        </div>
+      </div>
+
+      <aside class="card section">
+        <div class="section-title">
+          <div>
+            <h3>待办事项</h3>
+            <span>按办理时限和优先级推送</span>
+          </div>
+          <a class="more">更多 ›</a>
+        </div>
+
+        <div class="todo-list">
+          <div class="todo-item">
+            <i class="todo-dot urgent"></i>
+            <div><p>锦绣华庭 HT2026003 合同附件待签署</p><span>附件合同 · 今日到期</span></div>
+            <b class="tag red">紧急</b>
+          </div>
+          <div class="todo-item">
+            <i class="todo-dot warn"></i>
+            <div><p>翡翠城 HT2026005 预告登记待处理</p><span>商品房预告登记 · 待提交</span></div>
+            <b class="tag warn">待办</b>
+          </div>
+          <div class="todo-item">
+            <i class="todo-dot"></i>
+            <div><p>云顶花园 HT2026007 转移登记待补正</p><span>商品房转移登记 · 材料补正</span></div>
+            <b class="tag">补正</b>
+          </div>
+          <div class="todo-item">
+            <i class="todo-dot"></i>
+            <div><p>北辰澜庭 26 件登记结果可下载</p><span>办结通知 · 完整合同</span></div>
+            <b class="tag">下载</b>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="grid chart-grid">
+      <div class="card chart-card">
+        <div class="chart-header">
+          <div class="chart-title">业务趋势统计</div>
+          <div class="time-tabs" id="trendTimeTabs">
+            <button class="time-tab active" data-period="week">周</button>
+            <button class="time-tab" data-period="month">月</button>
+            <button class="time-tab" data-period="year">年</button>
+          </div>
+        </div>
+        <div id="trendChart" class="chart-container"></div>
+      </div>
+
+      <div class="card chart-card">
+        <div class="chart-header">
+          <div class="chart-title">业务类型分布</div>
+          <span class="more">近30天累计占比</span>
+        </div>
+        <div id="pieChart" class="chart-container"></div>
+      </div>
+    </section>
+
+    <section class="grid bottom-grid">
+      <div class="card section">
+        <div class="section-title">
+          <div>
+            <h3>系统公告</h3>
+            <span>政策通知、系统公告、业务提醒</span>
+          </div>
+          <a class="more">更多 ›</a>
+        </div>
+
+        <div class="notice-list">
+          <div class="notice-item">
+            <div><p><i class="new">NEW</i>关于优化商品房预告登记流程的通知</p><span>2026-05-25</span></div>
+          </div>
+          <div class="notice-item">
+            <div><p><i class="new">NEW</i>附件签署功能升级：新增批量签署支持</p><span>2026-05-24</span></div>
+          </div>
+          <div class="notice-item">
+            <div><p>商品房转移登记审批时限调整公告</p><span>2026-05-22</span></div>
+          </div>
+          <div class="notice-item">
+            <div><p>不动产登记电子证照启用通知</p><span>2026-05-15</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card section">
+        <div class="section-title">
+          <div>
+            <h3>办事指南</h3>
+            <span>常用资料与办理说明</span>
+          </div>
+          <a class="more">更多 ›</a>
+        </div>
+
+        <div class="notice-list">
+          <div class="notice-item">
+            <div><p>合同附件签署操作指南</p><span>适用于开发商内勤发起签署、维护附件、生成完整合同</span></div>
+          </div>
+          <div class="notice-item">
+            <div><p>商品房预告登记申请材料清单</p><span>合同、身份证明、授权材料、项目信息等</span></div>
+          </div>
+          <div class="notice-item">
+            <div><p>商品房转移登记线上申报说明</p><span>业务申请、材料核验、结果下载全流程说明</span></div>
+          </div>
+          <div class="notice-item">
+            <div><p>常见问题：电子签章与短信签署</p><span>签署失败、短信未收到、合同预览等问题处理</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">开发商申请系统 v2.0 © 2026 天津金宇信息技术有限公司 版权所有</footer>
+  </div>
+
+  <script>
+    function updateTime() {
+      const now = new Date();
+      const weekNames = ['星期日','星期一','星期二','星期三','星期四','星期五','星期六'];
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      const h = String(now.getHours()).padStart(2, '0');
+      const min = String(now.getMinutes()).padStart(2, '0');
+      const s = String(now.getSeconds()).padStart(2, '0');
+      document.getElementById('headerTime').textContent = `${y}-${m}-${d} ${weekNames[now.getDay()]} ${h}:${min}:${s}`;
+    }
+
+    updateTime();
+    setInterval(updateTime, 1000);
+
+    const weekDays = [];
+    for (let i = 6; i >= 0; i--) {
+      const d = new Date();
+      d.setDate(d.getDate() - i);
+      weekDays.push(`${d.getMonth() + 1}/${d.getDate()}`);
+    }
+
+    const chartData = {
+      week: {
+        x: weekDays,
+        sign: [8, 12, 9, 14, 18, 22, 20],
+        pre: [5, 7, 6, 10, 11, 15, 13],
+        transfer: [4, 5, 7, 9, 10, 12, 11]
+      },
+      month: {
+        x: ['2026.01', '2026.02', '2026.03', '2026.04', '2026.05'],
+        sign: [42, 58, 63, 71, 68],
+        pre: [28, 34, 39, 47, 44],
+        transfer: [23, 29, 35, 42, 40]
+      },
+      year: {
+        x: ['2025.10', '2025.11', '2025.12', '2026.01', '2026.02', '2026.03'],
+        sign: [186, 205, 234, 278, 312, 298],
+        pre: [112, 128, 145, 167, 189, 182],
+        transfer: [98, 107, 124, 146, 168, 159]
+      }
+    };
+
+    let trendChart;
+    let pieChart;
+
+    function initCharts() {
+      if (!window.echarts) return;
+      trendChart = echarts.init(document.getElementById('trendChart'));
+      pieChart = echarts.init(document.getElementById('pieChart'));
+      renderTrend('week');
+      renderPie();
+    }
+
+    function renderTrend(period) {
+      const d = chartData[period] || chartData.week;
+      trendChart.setOption({
+        tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+        legend: { data: ['附件合同签署', '预告登记', '转移登记'], right: 20, top: 4, itemWidth: 18, itemHeight: 10 },
+        grid: { left: '4%', right: '4%', top: '25%', bottom: '8%', containLabel: true },
+        xAxis: { type: 'category', data: d.x, axisTick: { show: false }, axisLine: { lineStyle: { color: '#d8e3f2' } } },
+        yAxis: { type: 'value', name: '业务量（件）', splitLine: { lineStyle: { color: '#edf2f8' } } },
+        series: [
+          { name: '附件合同签署', type: 'bar', data: d.sign, barWidth: '22%', itemStyle: { color: '#1f63c7', borderRadius: [5,5,0,0] } },
+          { name: '预告登记', type: 'bar', data: d.pre, barWidth: '22%', itemStyle: { color: '#18a8d8', borderRadius: [5,5,0,0] } },
+          { name: '转移登记', type: 'bar', data: d.transfer, barWidth: '22%', itemStyle: { color: '#4967d8', borderRadius: [5,5,0,0] } }
+        ]
+      });
+    }
+
+    function renderPie() {
+      pieChart.setOption({
+        tooltip: { trigger: 'item', formatter: '{b}: {d}% ({c}件)' },
+        legend: { orient: 'horizontal', right: 18, top: 4, itemWidth: 18, itemHeight: 10 },
+        series: [{
+          name: '业务占比',
+          type: 'pie',
+          radius: ['38%', '62%'],
+          center: ['50%', '56%'],
+          data: [
+            { value: 103, name: '附件合同签署', itemStyle: { color: '#1f63c7' } },
+            { value: 67, name: '预告登记', itemStyle: { color: '#18a8d8' } },
+            { value: 58, name: '转移登记', itemStyle: { color: '#4967d8' } }
+          ],
+          label: { formatter: '{b}\n{d}%' },
+          emphasis: { scale: true }
+        }]
+      });
+    }
+
+    document.querySelectorAll('#trendTimeTabs .time-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#trendTimeTabs .time-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderTrend(btn.dataset.period);
+      });
+    });
+
+    window.addEventListener('load', initCharts);
+    window.addEventListener('resize', () => {
+      trendChart && trendChart.resize();
+      pieChart && pieChart.resize();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>开发商申请系统-首页</title>
+  <style>
+    :root {
+      --primary: #1f6fe5;
+      --primary-dark: #062f70;
+      --green: #23b987;
+      --orange: #f59e0b;
+      --purple: #7868e8;
+      --red: #ef4444;
+      --text: #172033;
+      --muted: #64748b;
+      --line: #e4edf8;
+      --bg: #f5f9fe;
+      --card: #ffffff;
+      --shadow: 0 8px 24px rgba(31, 111, 229, .09);
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+      color: var(--text);
+      background: #f5f9fe;
+    }
+
+    .topbar {
+      height: 76px;
+      display: grid;
+      grid-template-columns: 300px 1fr 180px;
+      align-items: center;
+      padding: 0 30px;
+      background: rgba(255,255,255,.98);
+      border-bottom: 1px solid #e5edf6;
+      box-shadow: 0 6px 18px rgba(31, 111, 229, .08);
+      position: sticky;
+      top: 0;
+      z-index: 99;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      background: linear-gradient(135deg, #0d57bc, #2e8dff);
+      box-shadow: 0 8px 18px rgba(31,111,229,.24);
+      font-size: 22px;
+    }
+
+    .brand h1 {
+      font-size: 22px;
+      line-height: 1.1;
+      color: #0c275c;
+      letter-spacing: .5px;
+    }
+
+    .brand p {
+      margin-top: 4px;
+      font-size: 12px;
+      color: #6b7280;
+      letter-spacing: .6px;
+    }
+
+    .nav {
+      height: 76px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 46px;
+    }
+
+    .nav-item {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #243044;
+      font-size: 15px;
+      font-weight: 700;
+      position: relative;
+      white-space: nowrap;
+    }
+
+    .nav-item.active {
+      color: var(--primary);
+    }
+
+    .nav-item.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3px;
+      border-radius: 999px;
+      background: var(--primary);
+    }
+
+    .right-tools {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 18px;
+      color: #243044;
+    }
+
+    .bell {
+      position: relative;
+      font-size: 20px;
+    }
+
+    .bell::after {
+      content: "3";
+      position: absolute;
+      right: -8px;
+      top: -8px;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: var(--red);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .user {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--primary);
+      background: #eaf3ff;
+      border: 1px solid #d7e8fb;
+    }
+
+    .page {
+      padding: 22px 24px 30px;
+    }
+
+    .container {
+      max-width: 1488px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      position: relative;
+      height: 270px;
+      border-radius: 11px;
+      overflow: hidden;
+      border: 1px solid #d8e8fa;
+      box-shadow: var(--shadow);
+      background: url("ocean_hero_from_reference.png") center / cover no-repeat;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,0)),
+        radial-gradient(circle at 50% 35%, rgba(255,255,255,.08), transparent 30%);
+    }
+
+    .wave-shine {
+      position: absolute;
+      left: -12%;
+      right: -12%;
+      bottom: 2px;
+      height: 88px;
+      opacity: .55;
+      background:
+        linear-gradient(100deg, transparent 0%, rgba(255,255,255,.34) 38%, transparent 58%),
+        linear-gradient(80deg, transparent 0%, rgba(255,255,255,.22) 52%, transparent 70%);
+      transform: skewX(-12deg);
+      animation: shineMove 5.8s ease-in-out infinite;
+      mix-blend-mode: screen;
+    }
+
+    .sea-glow {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -24px;
+      height: 110px;
+      background:
+        radial-gradient(circle at 28% 50%, rgba(255,255,255,.32), transparent 24%),
+        radial-gradient(circle at 48% 38%, rgba(255,255,255,.24), transparent 22%),
+        radial-gradient(circle at 68% 48%, rgba(255,255,255,.26), transparent 22%);
+      animation: seaPulse 4.5s ease-in-out infinite;
+      mix-blend-mode: screen;
+    }
+
+    .one-stop-text {
+      text-align: center;
+      margin: 13px 0 14px;
+      color: #0645a8;
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: 1px;
+    }
+
+    .one-stop-text::before,
+    .one-stop-text::after {
+      content: "•••";
+      margin: 0 14px;
+      color: rgba(31,111,229,.28);
+      letter-spacing: 6px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 8px;
+    }
+
+    .stat-card {
+      min-height: 126px;
+      border-radius: var(--radius);
+      background: #fff;
+      border: 1px solid #e2edf8;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 76px 1fr;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 22px;
+    }
+
+    .stat-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 30px;
+    }
+
+    .stat-icon.blue { background: #eaf3ff; color: var(--primary); }
+    .stat-icon.green { background: #e4fbf3; color: var(--green); }
+    .stat-icon.orange { background: #fff3df; color: var(--orange); }
+    .stat-icon.purple { background: #eeeaff; color: var(--purple); }
+
+    .stat-card p {
+      font-size: 14px;
+      color: #243044;
+    }
+
+    .stat-card strong {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 30px;
+      color: #0c275c;
+      letter-spacing: .5px;
+    }
+
+    .stat-card span {
+      margin-left: 5px;
+      color: #243044;
+    }
+
+    .stat-card em {
+      display: block;
+      margin-top: 5px;
+      font-size: 13px;
+      color: #667085;
+      font-style: normal;
+    }
+
+    .stat-card b {
+      color: var(--red);
+      font-weight: 700;
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr .95fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .panel {
+      background: #fff;
+      border: 1px solid #e2edf8;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px 20px;
+      min-height: 285px;
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .panel-head h3 {
+      color: #0c275c;
+      font-size: 17px;
+    }
+
+    .panel-head a,
+    .panel-head span {
+      color: #667085;
+      font-size: 13px;
+      text-decoration: none;
+    }
+
+    .todo-list,
+    .notice-list {
+      display: grid;
+      gap: 11px;
+    }
+
+    .todo-item {
+      display: grid;
+      grid-template-columns: 74px 1fr 52px 44px;
+      align-items: center;
+      gap: 9px;
+      font-size: 13px;
+      color: #243044;
+    }
+
+    .pill {
+      width: fit-content;
+      padding: 4px 8px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .pill.green { background: #e5fbf3; color: #10a873; }
+    .pill.orange { background: #fff2dc; color: #e78a00; }
+    .pill.blue { background: #eaf3ff; color: #1f6fe5; }
+    .pill.purple { background: #eeeaff; color: #6753e8; }
+
+    .status {
+      color: #1f6fe5;
+    }
+
+    .notice-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 7px 0;
+      border-bottom: 1px solid #edf2f8;
+      font-size: 14px;
+      color: #243044;
+    }
+
+    .notice-item:last-child {
+      border-bottom: 0;
+    }
+
+    .notice-item i {
+      color: var(--primary);
+      font-style: normal;
+      margin-right: 8px;
+    }
+
+    .notice-item span {
+      color: #667085;
+      white-space: nowrap;
+    }
+
+    .chart {
+      width: 100%;
+      height: 215px;
+    }
+
+    .quick {
+      margin-top: 14px;
+      background: #fff;
+      border: 1px solid #e2edf8;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px 22px 22px;
+    }
+
+    .quick h3 {
+      color: #0c275c;
+      font-size: 17px;
+      margin-bottom: 18px;
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 16px;
+    }
+
+    .quick-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 13px;
+      font-weight: 700;
+      color: #243044;
+    }
+
+    .quick-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+    }
+
+    .footer {
+      text-align: center;
+      color: #9ca3af;
+      font-size: 12px;
+      padding: 24px 0 4px;
+    }
+
+    @keyframes shineMove {
+      0%, 100% { transform: translateX(-8%) skewX(-12deg); opacity: .28; }
+      50% { transform: translateX(8%) skewX(-12deg); opacity: .62; }
+    }
+
+    @keyframes seaPulse {
+      0%, 100% { opacity: .36; transform: translateY(0); }
+      50% { opacity: .65; transform: translateY(-4px); }
+    }
+
+    @media (max-width: 1200px) {
+      .topbar { grid-template-columns: 260px 1fr 140px; }
+      .nav { gap: 18px; }
+      .cards { grid-template-columns: repeat(2, 1fr); }
+      .content-grid { grid-template-columns: 1fr; }
+      .quick-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (max-width: 780px) {
+      .topbar {
+        height: auto;
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding: 12px 16px;
+      }
+
+      .nav {
+        width: 100%;
+        overflow-x: auto;
+        justify-content: flex-start;
+        height: 44px;
+      }
+
+      .right-tools {
+        display: none;
+      }
+
+      .page {
+        padding: 14px;
+      }
+
+      .hero {
+        height: 230px;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .quick-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo">🏛️</div>
+      <div>
+        <h1>开发商申请系统</h1>
+        <p>不动产登记一体化平台</p>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <div class="nav-item active">🏠 首页</div>
+      <div class="nav-item">📝 申请管理</div>
+      <div class="nav-item">🔍 办件查询</div>
+      <div class="nav-item">🗂 材料管理</div>
+      <div class="nav-item">📋 我的项目</div>
+      <div class="nav-item">📊 统计分析</div>
+    </nav>
+
+    <div class="right-tools">
+      <div class="bell">🔔</div>
+      <div class="user"><div class="avatar">👤</div>张三⌄</div>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="container">
+      <section class="hero">
+        <div class="wave-shine"></div>
+        <div class="sea-glow"></div>
+      </section>
+
+      <div class="one-stop-text">一站式办理</div>
+
+      <section class="cards">
+        <div class="stat-card">
+          <div class="stat-icon blue">📄</div>
+          <div>
+            <p>今日申请量</p>
+            <strong>128</strong><span>件</span>
+            <em>较昨日 <b>↑ 12.5%</b></em>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon green">✅</div>
+          <div>
+            <p>今日办结量</p>
+            <strong>96</strong><span>件</span>
+            <em>较昨日 <b>↑ 8.7%</b></em>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon orange">⏳</div>
+          <div>
+            <p>待办事项</p>
+            <strong>32</strong><span>件</span>
+            <em>较昨日 <span style="color:#10a873;">↓ 6.3%</span></em>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon purple">◔</div>
+          <div>
+            <p>本月办结率</p>
+            <strong>86.7</strong><span>%</span>
+            <em>较上月 <b>↑ 5.2%</b></em>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-grid">
+        <div class="panel">
+          <div class="panel-head">
+            <h3>待办事项</h3>
+            <a href="#">更多 ›</a>
+          </div>
+          <div class="todo-list">
+            <div class="todo-item"><span class="pill green">预告登记</span><span>锦绣华府项目（1#楼）预告登记申请</span><span class="status">待受理</span><span>05-20</span></div>
+            <div class="todo-item"><span class="pill orange">转移登记</span><span>滨江壹号项目（3#楼）转移登记申请</span><span class="status">待审核</span><span>05-20</span></div>
+            <div class="todo-item"><span class="pill blue">合同签署</span><span>中央公园项目（2#楼）合同签署</span><span class="status">待签署</span><span>05-19</span></div>
+            <div class="todo-item"><span class="pill purple">合同归档</span><span>阳光城项目（5#楼）合同归档</span><span class="status">待归档</span><span>05-19</span></div>
+            <div class="todo-item"><span class="pill green">预告登记</span><span>未来城项目（7#楼）预告登记申请</span><span style="color:#f59e0b;">待补正</span><span>05-18</span></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3>办件统计</h3>
+            <span>近7天⌄</span>
+          </div>
+          <canvas id="lineChart" class="chart"></canvas>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3>系统公告</h3>
+            <a href="#">更多 ›</a>
+          </div>
+          <div class="notice-list">
+            <div class="notice-item"><p><i>•</i>关于系统升级维护的通知</p><span>05-19</span></div>
+            <div class="notice-item"><p><i>•</i>不动产登记业务办理流程优化说明</p><span>05-16</span></div>
+            <div class="notice-item"><p><i>•</i>关于推行电子签章的通知</p><span>05-12</span></div>
+            <div class="notice-item"><p><i>•</i>五一劳动节期间业务办理安排</p><span>04-28</span></div>
+            <div class="notice-item"><p><i>•</i>不动产登记常见问题解答（FAQ）</p><span>04-20</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="quick">
+        <h3>快捷入口</h3>
+        <div class="quick-grid">
+          <div class="quick-item"><div class="quick-icon blue">📄</div><span>我要申请</span></div>
+          <div class="quick-item"><div class="quick-icon green">🔍</div><span>办件查询</span></div>
+          <div class="quick-item"><div class="quick-icon blue">🗂</div><span>材料清单</span></div>
+          <div class="quick-item"><div class="quick-icon orange">📥</div><span>文件下载</span></div>
+          <div class="quick-item"><div class="quick-icon purple">🏛️</div><span>政策法规</span></div>
+          <div class="quick-item"><div class="quick-icon green">📖</div><span>操作指南</span></div>
+        </div>
+      </section>
+
+      <footer class="footer">开发商申请系统 v2.0 © 2026 版权所有</footer>
+    </div>
+  </main>
+
+  <script>
+    const canvas = document.getElementById('lineChart');
+    const ctx = canvas.getContext('2d');
+
+    function resizeCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      drawChart(rect.width, rect.height);
+    }
+
+    function drawChart(width, height) {
+      ctx.clearRect(0, 0, width, height);
+      const pad = { left: 44, right: 24, top: 36, bottom: 34 };
+      const chartW = width - pad.left - pad.right;
+      const chartH = height - pad.top - pad.bottom;
+      const xLabels = ['05-14', '05-15', '05-16', '05-17', '05-18', '05-19', '05-20'];
+      const apply = [90, 112, 118, 116, 76, 88, 120];
+      const finish = [60, 68, 63, 66, 53, 59, 82];
+      const max = 150;
+
+      ctx.font = '12px Microsoft YaHei';
+      ctx.strokeStyle = '#e5edf7';
+      ctx.fillStyle = '#7b8794';
+
+      for (let i = 0; i <= 5; i++) {
+        const y = pad.top + chartH * i / 5;
+        ctx.beginPath();
+        ctx.moveTo(pad.left, y);
+        ctx.lineTo(width - pad.right, y);
+        ctx.stroke();
+        const val = Math.round(max * (1 - i / 5));
+        ctx.fillText(val, 6, y + 4);
+      }
+
+      function pointX(i) {
+        return pad.left + chartW * i / (xLabels.length - 1);
+      }
+
+      function pointY(v) {
+        return pad.top + chartH * (1 - v / max);
+      }
+
+      function drawLine(data, color) {
+        ctx.beginPath();
+        data.forEach((v, i) => {
+          const x = pointX(i);
+          const y = pointY(v);
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 2.4;
+        ctx.stroke();
+
+        data.forEach((v, i) => {
+          const x = pointX(i);
+          const y = pointY(v);
+          ctx.beginPath();
+          ctx.arc(x, y, 4, 0, Math.PI * 2);
+          ctx.fillStyle = color;
+          ctx.fill();
+          ctx.strokeStyle = '#fff';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        });
+      }
+
+      drawLine(apply, '#1f6fe5');
+      drawLine(finish, '#21b98f');
+
+      ctx.fillStyle = '#667085';
+      xLabels.forEach((label, i) => {
+        ctx.fillText(label, pointX(i) - 16, height - 10);
+      });
+
+      ctx.fillStyle = '#1f6fe5';
+      ctx.beginPath(); ctx.arc(width / 2 - 56, 14, 4, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#243044';
+      ctx.fillText('申请量', width / 2 - 45, 18);
+
+      ctx.fillStyle = '#21b98f';
+      ctx.beginPath(); ctx.arc(width / 2 + 28, 14, 4, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#243044';
+      ctx.fillText('办结量', width / 2 + 39, 18);
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    window.addEventListener('load', resizeCanvas);
+  </script>
+</body>
+</html>

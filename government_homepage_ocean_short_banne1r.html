@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>不动产登记开发商申请系统-首页</title>
+  <style>
+    :root {
+      --header-h: 64px;
+      --sidebar-w: 238px;
+      --primary: #1f63c7;
+      --cyan: #18a8d8;
+      --green: #16a36a;
+      --orange: #f59e0b;
+      --red: #e5484d;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --card: #ffffff;
+      --shadow: 0 8px 24px rgba(31, 99, 199, .10);
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    body {
+      font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(31, 99, 199, .10), transparent 26%),
+        radial-gradient(circle at 88% 18%, rgba(24, 168, 216, .12), transparent 28%),
+        linear-gradient(180deg, #eef6ff 0%, #f7f9fc 48%, #eef3f9 100%);
+    }
+
+    .topbar {
+      position: fixed;
+      left: 0;
+      top: 0;
+      right: 0;
+      height: var(--header-h);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 22px;
+      color: #fff;
+      background: linear-gradient(135deg, #174b96 0%, #1f63c7 58%, #188ac0 100%);
+      box-shadow: 0 8px 28px rgba(23, 75, 150, .24);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-width: 360px;
+    }
+
+    .logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: rgba(255,255,255,.18);
+      border: 1px solid rgba(255,255,255,.24);
+      font-size: 21px;
+      flex: 0 0 auto;
+    }
+
+    .brand h1 {
+      font-size: 20px;
+      letter-spacing: 1px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .brand span {
+      display: block;
+      margin-top: 2px;
+      font-size: 12px;
+      opacity: .78;
+      font-weight: 400;
+      letter-spacing: 0;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 13px;
+    }
+
+    .top-link {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      opacity: .92;
+      white-space: nowrap;
+    }
+
+    .user-box {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.14);
+      border: 1px solid rgba(255,255,255,.18);
+      white-space: nowrap;
+    }
+
+    .user-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(255,255,255,.22);
+    }
+
+    .sidebar {
+      position: fixed;
+      left: 0;
+      top: var(--header-h);
+      bottom: 0;
+      width: var(--sidebar-w);
+      z-index: 900;
+      background: rgba(255, 255, 255, .92);
+      border-right: 1px solid rgba(220, 231, 245, .98);
+      box-shadow: 4px 0 18px rgba(31, 99, 199, .08);
+      backdrop-filter: blur(14px);
+      overflow-y: auto;
+      padding: 16px 0;
+    }
+
+    .menu-group-title {
+      padding: 10px 20px 8px;
+      color: #94a3b8;
+      font-size: 12px;
+      letter-spacing: 1px;
+    }
+
+    .menu-item,
+    .sub-menu-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 4px 12px;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      color: #475569;
+      cursor: pointer;
+      transition: .2s ease;
+      font-size: 14px;
+      user-select: none;
+    }
+
+    .menu-item:hover,
+    .menu-item.active,
+    .sub-menu-item:hover {
+      color: var(--primary);
+      background: #eaf3ff;
+      border-color: #d7e8fb;
+      font-weight: 700;
+    }
+
+    .menu-icon,
+    .sub-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      background: rgba(31,99,199,.08);
+      flex: 0 0 auto;
+    }
+
+    .sub-menu-item {
+      margin-left: 24px;
+      padding: 11px 14px;
+      font-size: 13px;
+    }
+
+    .menu-divider {
+      height: 1px;
+      background: #eaf1f9;
+      margin: 10px 20px;
+    }
+
+    .main {
+      position: fixed;
+      left: var(--sidebar-w);
+      right: 0;
+      top: var(--header-h);
+      bottom: 0;
+      overflow-y: auto;
+      padding: 20px 24px 28px;
+    }
+
+    .content-wrap {
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+
+    .breadcrumb b { color: var(--primary); }
+
+    .ocean-hero {
+      position: relative;
+      height: 220px;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid rgba(207,225,245,.95);
+      background:
+        radial-gradient(circle at 50% 10%, rgba(255,255,255,.95), transparent 22%),
+        radial-gradient(circle at 78% 18%, rgba(255,255,255,.72), transparent 16%),
+        linear-gradient(180deg, #f8fcff 0%, #eef8ff 58%, #b9e4ff 100%);
+      box-shadow: inset 0 0 42px rgba(31,99,199,.08), 0 12px 28px rgba(31,99,199,.10);
+    }
+
+    .ocean-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        linear-gradient(rgba(31,99,199,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(31,99,199,.025) 1px, transparent 1px);
+      background-size: 30px 30px;
+      animation: gridMove 18s linear infinite;
+      opacity: .28;
+    }
+
+    .banner-title {
+      position: absolute;
+      z-index: 5;
+      top: 26px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .banner-title h2 {
+      color: #123b7a;
+      font-size: clamp(24px, 2.5vw, 28px);
+      line-height: 1.18;
+      letter-spacing: 1px;
+      font-weight: 800;
+      text-shadow: 0 5px 14px rgba(255,255,255,.92);
+    }
+
+    .banner-title p {
+      margin-top: 10px;
+      color: #1f63c7;
+      font-size: clamp(13px, 1.4vw, 15px);
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-shadow: 0 3px 10px rgba(255,255,255,.8);
+    }
+
+    .ocean-svg {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .sea-light {
+      fill: rgba(24,168,216,.10);
+      filter: url(#glow);
+      animation: lightBreath 7s ease-in-out infinite;
+    }
+
+    .sea-light.l2 { animation-delay: -2.4s; }
+    .sea-light.l3 { animation-delay: -4.8s; }
+
+    .wave {
+      transform-origin: center;
+    }
+
+    .wave.w1 {
+      fill: rgba(24,168,216,.22);
+      animation: waveMove 8s ease-in-out infinite;
+    }
+
+    .wave.w2 {
+      fill: rgba(31,99,199,.17);
+      animation: waveMove 10s ease-in-out infinite reverse;
+    }
+
+    .wave.w3 {
+      fill: rgba(31,99,199,.13);
+      animation: waveMove 12s ease-in-out infinite;
+    }
+
+    .wave-line {
+      fill: none;
+      stroke: rgba(255,255,255,.78);
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-dasharray: 14 22;
+      animation: waveDash 9s linear infinite;
+    }
+
+    .business-bubble {
+      animation: bubbleFloat 6s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    .business-bubble.b2 { animation-delay: .7s; }
+    .business-bubble.b3 { animation-delay: 1.4s; }
+    .business-bubble.b4 { animation-delay: 2.1s; }
+
+    .ripple {
+      fill: none;
+      stroke: rgba(31,99,199,.20);
+      stroke-width: 1.6;
+      animation: ripplePulse 4.5s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    .bubble-shell {
+      fill: rgba(255,255,255,.76);
+      stroke: rgba(31,99,199,.30);
+      stroke-width: 1.8;
+      filter: url(#glow);
+    }
+
+    .bubble-face {
+      fill: rgba(230,246,255,.88);
+      stroke: rgba(31,99,199,.38);
+      stroke-width: 1.8;
+    }
+
+    .bubble-icon {
+      fill: none;
+      stroke: #1f63c7;
+      stroke-width: 1;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .bubble-label {
+      fill: #174b96;
+      font-family: "Microsoft YaHei", Arial, sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      text-anchor: middle;
+      paint-order: stroke;
+      stroke: rgba(255,255,255,.92);
+      stroke-width: 4px;
+      stroke-linejoin: round;
+    }
+
+    .mother-port {
+      filter: url(#glow);
+    }
+
+    .port-ring {
+      fill: rgba(255,255,255,.40);
+      stroke: rgba(31,99,199,.26);
+      stroke-width: 1.8;
+      animation: portPulse 5s ease-in-out infinite;
+      transform-origin: 590px 308px;
+    }
+
+    .terminal {
+      fill: rgba(255,255,255,.86);
+      stroke: #1f63c7;
+      stroke-width: 2.4;
+    }
+
+    .terminal-line {
+      fill: none;
+      stroke: #1f63c7;
+      stroke-width: 2.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .mother-port text {
+      fill: #174b96;
+      font-family: "Microsoft YaHei", Arial, sans-serif;
+      font-size: 14px;
+      font-weight: 800;
+      text-anchor: middle;
+      paint-order: stroke;
+      stroke: rgba(255,255,255,.92);
+      stroke-width: 5px;
+      stroke-linejoin: round;
+    }
+
+    .grid { display: grid; gap: 18px; }
+
+    .stats {
+      margin-top: 14px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(220,231,245,.98);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .stat-card {
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card::after {
+      content: "";
+      position: absolute;
+      right: -28px;
+      bottom: -34px;
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      background: rgba(31,99,199,.07);
+    }
+
+    .stat-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .stat-head span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .stat-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: #eaf3ff;
+      color: var(--primary);
+    }
+
+    .stat-card strong {
+      display: block;
+      font-size: 32px;
+      color: #14335c;
+      position: relative;
+      z-index: 1;
+    }
+
+    .stat-card em {
+      display: block;
+      margin-top: 8px;
+      color: var(--green);
+      font-size: 13px;
+      font-style: normal;
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-grid {
+      margin-top: 18px;
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+    }
+
+    .section { padding: 20px; }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .section-title h3 {
+      font-size: 18px;
+      color: #183a66;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title h3::before {
+      content: "";
+      width: 4px;
+      height: 17px;
+      border-radius: 99px;
+      background: var(--primary);
+    }
+
+    .section-title span,
+    .more {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .todo-list,
+    .notice-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .todo-item {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 12px;
+      align-items: center;
+      padding: 13px;
+      border-radius: 12px;
+      background: #f8fbff;
+      border: 1px solid #e8f0fa;
+      cursor: pointer;
+    }
+
+    .todo-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 0 6px rgba(31,99,199,.08);
+    }
+
+    .todo-dot.urgent {
+      background: var(--red);
+      box-shadow: 0 0 0 6px rgba(229,72,77,.1);
+    }
+
+    .todo-dot.warn {
+      background: var(--orange);
+      box-shadow: 0 0 0 6px rgba(245,158,11,.12);
+    }
+
+    .todo-item p {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .todo-item span {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .tag {
+      padding: 5px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: #eaf3ff;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .tag.warn {
+      background: #fff4e5;
+      color: var(--orange);
+    }
+
+    .tag.red {
+      background: #fff0f0;
+      color: var(--red);
+    }
+
+    .notice-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 0;
+      border-bottom: 1px solid #edf2f8;
+    }
+
+    .notice-item:last-child { border-bottom: 0; }
+
+    .notice-item p {
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .notice-item span {
+      display: block;
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .new {
+      color: #fff;
+      background: var(--red);
+      border-radius: 4px;
+      font-size: 10px;
+      padding: 2px 5px;
+      margin-right: 6px;
+    }
+
+    .footer {
+      text-align: center;
+      color: #9ca3af;
+      font-size: 12px;
+      padding: 24px 0 4px;
+    }
+
+    @keyframes gridMove {
+      to { background-position: 30px 30px, 30px 30px; }
+    }
+
+    @keyframes lightBreath {
+      0%, 100% { opacity: .34; transform: scale(1); }
+      50% { opacity: .66; transform: scale(1.06); }
+    }
+
+    @keyframes waveMove {
+      0%, 100% { transform: translateX(0) translateY(0); }
+      50% { transform: translateX(-18px) translateY(5px); }
+    }
+
+    @keyframes waveDash {
+      to { stroke-dashoffset: -120; }
+    }
+
+    @keyframes bubbleFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @keyframes ripplePulse {
+      0%, 100% { opacity: .20; transform: scaleX(.94) scaleY(.82); }
+      50% { opacity: .48; transform: scaleX(1.08) scaleY(1.02); }
+    }
+
+    @keyframes portPulse {
+      0%, 100% { opacity: .40; transform: scale(1); }
+      50% { opacity: .68; transform: scale(1.05); }
+    }
+
+    @media (max-width: 1180px) {
+      :root { --sidebar-w: 0px; }
+      .sidebar { display: none; }
+      .main { left: 0; }
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .section-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 760px) {
+      .topbar {
+        height: auto;
+        min-height: var(--header-h);
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 12px 16px;
+      }
+
+      .brand { min-width: 0; }
+
+      .brand h1 {
+        font-size: 17px;
+        white-space: normal;
+      }
+
+      .top-actions {
+        width: 100%;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .main {
+        top: 118px;
+        padding: 14px;
+      }
+
+      .ocean-hero { height: 220px; }
+      .banner-title { top: 36px; }
+      .stats { grid-template-columns: 1fr; }
+      .todo-item { grid-template-columns: auto 1fr; }
+
+      .tag {
+        grid-column: 2;
+        width: fit-content;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">🏛️</div>
+      <div>
+        <h1>不动产登记开发商申请系统<span>Developer Online Application Service Platform</span></h1>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <div class="top-link" id="headerTime">--</div>
+      <div class="top-link">🔔 消息提醒</div>
+      <div class="user-box">
+        <div class="user-avatar">企</div>
+        <span>开发商内勤</span>
+      </div>
+    </div>
+  </header>
+
+  <aside class="sidebar">
+    <div class="menu-group">
+      <div class="menu-group-title">业务办理</div>
+      <div class="menu-item active"><span class="menu-icon">🏠</span><span>系统首页</span></div>
+      <div class="menu-item"><span class="menu-icon">📎</span><span>附件合同</span></div>
+      <div class="sub-menu">
+        <div class="sub-menu-item"><span class="sub-icon">🔍</span><span>附件查询</span></div>
+        <div class="sub-menu-item"><span class="sub-icon">✍</span><span>附件签署</span></div>
+      </div>
+      <div class="menu-item"><span class="menu-icon">📋</span><span>商品房预告登记</span></div>
+      <div class="menu-item"><span class="menu-icon">🔄</span><span>商品房转移登记</span></div>
+    </div>
+
+    <div class="menu-divider"></div>
+
+    <div class="menu-group">
+      <div class="menu-group-title">查询统计</div>
+      <div class="menu-item"><span class="menu-icon">🗂</span><span>业务查询</span></div>
+      <div class="menu-item"><span class="menu-icon">📊</span><span>统计分析</span></div>
+    </div>
+
+    <div class="menu-divider"></div>
+
+    <div class="menu-group">
+      <div class="menu-group-title">系统管理</div>
+      <div class="menu-item"><span class="menu-icon">⚙️</span><span>系统设置</span></div>
+      <div class="menu-item"><span class="menu-icon">❔</span><span>帮助中心</span></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="content-wrap">
+      <div class="breadcrumb">当前位置 <span>/</span> <b>系统首页</b></div>
+
+      <section class="ocean-hero">
+        <div class="banner-title">
+          <h2>欢迎使用开发商申请系统</h2>
+          <p>高效办理 · 安全可靠 · 一站式服务</p>
+        </div>
+
+        <svg class="ocean-svg" viewBox="0 0 1180 220" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <filter id="glow">
+              <feGaussianBlur stdDeviation="3" result="blur"/>
+              <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+          </defs>
+
+          <circle class="sea-light l1" cx="180" cy="136" r="62"/>
+          <circle class="sea-light l2" cx="950" cy="132" r="86"/>
+          <circle class="sea-light l3" cx="590" cy="200" r="115"/>
+
+          <path class="wave w1" d="M0 142 C150 118 250 170 410 144 C565 120 695 174 850 144 C1000 118 1090 164 1180 148 L1180 220 L0 220 Z"/>
+          <path class="wave w2" d="M0 172 C160 148 280 202 450 176 C620 152 760 204 935 176 C1040 160 1115 174 1180 184 L1180 220 L0 220 Z"/>
+          <path class="wave w3" d="M0 202 C180 186 315 220 500 202 C675 186 810 218 990 200 C1080 190 1134 196 1180 204 L1180 220 L0 220 Z"/>
+          <path class="wave-line" d="M40 156 C190 138 306 180 468 156 C626 136 752 182 920 158 C1026 142 1110 148 1160 158"/>
+          <path class="wave-line" d="M30 194 C180 176 324 216 492 196 C668 176 798 216 990 194 C1070 184 1130 188 1170 196"/>
+
+          <g class="business-bubble b1">
+            <ellipse class="ripple" cx="280" cy="165" rx="36" ry="9"/>
+            <circle class="bubble-shell" cx="280" cy="138" r="20"/>
+            <circle class="bubble-face" cx="280" cy="138" r="15"/>
+            <path class="bubble-icon" d="M268 128 h18 M268 138 h10 M269 149 C275 141 280 154 287 144 C291 138 296 147 301 140"/>
+            <path class="bubble-icon" d="M293 129 l8 8"/>
+            <text class="bubble-label" x="280" y="190">合同签署</text>
+          </g>
+
+          <g class="business-bubble b2">
+            <ellipse class="ripple" cx="465" cy="154" rx="36" ry="9"/>
+            <circle class="bubble-shell" cx="465" cy="126" r="28"/>
+            <circle class="bubble-face" cx="465" cy="126" r="20"/>
+            <path class="bubble-icon" d="M452 120 h12 l5 6 h14 v17 h-31 z"/>
+            <path class="bubble-icon" d="M456 131 h23 M459 139 h14"/>
+            <text class="bubble-label" x="465" y="179">合同归档</text>
+          </g>
+
+          <g class="business-bubble b3">
+            <ellipse class="ripple" cx="715" cy="154" rx="36" ry="9"/>
+            <circle class="bubble-shell" cx="715" cy="126" r="28"/>
+            <circle class="bubble-face" cx="715" cy="126" r="20"/>
+            <path class="bubble-icon" d="M705 112 h16 l7 7 v22 h-23 z"/>
+            <path class="bubble-icon" d="M710 126 h10 M710 134 h8"/>
+            <path class="bubble-icon" d="M721 134 l5 5 l10 -14"/>
+            <text class="bubble-label" x="715" y="179">预告登记</text>
+          </g>
+
+          <g class="business-bubble b4">
+            <ellipse class="ripple" cx="900" cy="165" rx="36" ry="9"/>
+            <circle class="bubble-shell" cx="900" cy="138" r="28"/>
+            <circle class="bubble-face" cx="900" cy="138" r="20"/>
+            <path class="bubble-icon" d="M887 140 l13 -12 l13 12"/>
+            <path class="bubble-icon" d="M891 140 v13 h18 v-13"/>
+            <path class="bubble-icon" d="M915 125 h14 M915 133 h10"/>
+            <text class="bubble-label" x="900" y="190">转移登记</text>
+          </g>
+
+          <g class="mother-port">
+            <ellipse class="port-ring" cx="590" cy="185" rx="100" ry="18"/>
+            <ellipse class="port-ring" cx="590" cy="185" rx="64" ry="11"/>
+            <rect class="terminal" x="572" y="153" width="36" height="30" rx="8"/>
+            <rect class="terminal" x="579" y="160" width="22" height="12" rx="4"/>
+            <path class="terminal-line" d="M583 177 h14"/>
+            <path class="terminal-line" d="M586 164 C591 160 594 170 598 164"/>
+            <text x="590" y="214">签约一体机</text>
+          </g>
+        </svg>
+      </section>
+
+      <section class="grid stats">
+        <div class="card stat-card">
+          <div class="stat-head"><span>今日申请量</span><div class="stat-icon">📄</div></div>
+          <strong>128</strong>
+          <em>较昨日 +12.6%</em>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-head"><span>今日办结量</span><div class="stat-icon">✓</div></div>
+          <strong>96</strong>
+          <em>实时同步登记结果</em>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-head"><span>待处理事项</span><div class="stat-icon">⚠</div></div>
+          <strong>40</strong>
+          <em style="color: var(--orange);">含补正、签署、提交</em>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-head"><span>本月办结率</span><div class="stat-icon">📊</div></div>
+          <strong>96.8%</strong>
+          <em>本月已完成 2,436 件</em>
+        </div>
+      </section>
+
+      <section class="grid section-grid">
+        <aside class="card section">
+          <div class="section-title">
+            <div>
+              <h3>待办事项</h3>
+              <span>按办理时限和优先级推送</span>
+            </div>
+            <a class="more">更多 ›</a>
+          </div>
+
+          <div class="todo-list">
+            <div class="todo-item">
+              <i class="todo-dot urgent"></i>
+              <div><p>锦绣华庭 HT2026003 合同附件待签署</p><span>附件合同 · 今日到期</span></div>
+              <b class="tag red">紧急</b>
+            </div>
+            <div class="todo-item">
+              <i class="todo-dot warn"></i>
+              <div><p>翡翠城 HT2026005 预告登记待处理</p><span>商品房预告登记 · 待提交</span></div>
+              <b class="tag warn">待办</b>
+            </div>
+            <div class="todo-item">
+              <i class="todo-dot"></i>
+              <div><p>云顶花园 HT2026007 转移登记待补正</p><span>商品房转移登记 · 材料补正</span></div>
+              <b class="tag">补正</b>
+            </div>
+          </div>
+        </aside>
+
+        <div class="card section">
+          <div class="section-title">
+            <div>
+              <h3>系统公告</h3>
+              <span>政策通知、系统公告、业务提醒</span>
+            </div>
+            <a class="more">更多 ›</a>
+          </div>
+
+          <div class="notice-list">
+            <div class="notice-item">
+              <div><p><i class="new">NEW</i>关于优化商品房预告登记流程的通知</p><span>2026-05-25</span></div>
+            </div>
+            <div class="notice-item">
+              <div><p><i class="new">NEW</i>附件签署功能升级：新增批量签署支持</p><span>2026-05-24</span></div>
+            </div>
+            <div class="notice-item">
+              <div><p>商品房转移登记审批时限调整公告</p><span>2026-05-22</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">开发商申请系统 v2.0 © 2026 天津金宇信息技术有限公司 版权所有</footer>
+    </div>
+  </main>
+
+  <script>
+    function updateTime() {
+      const now = new Date();
+      const weekNames = ['星期日','星期一','星期二','星期三','星期四','星期五','星期六'];
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      const h = String(now.getHours()).padStart(2, '0');
+      const min = String(now.getMinutes()).padStart(2, '0');
+      const s = String(now.getSeconds()).padStart(2, '0');
+      document.getElementById('headerTime').textContent = `${y}-${m}-${d} ${weekNames[now.getDay()]} ${h}:${min}:${s}`;
+    }
+
+    updateTime();
+    setInterval(updateTime, 1000);
+  </script>
+</body>
+</html>
